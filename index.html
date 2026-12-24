@@ -2560,6 +2560,31 @@ html[data-theme="verde"] { --gold-rgb: 52, 168, 125; --gold-light-rgb: 120, 216,
 .section{padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
 .section+.section{border-top:1px solid var(--border)}
 .section-header{max-width:680px;margin-left:auto;margin-right:auto;text-align:center}
+
+/* --- Painel do barbeiro --- */
+#ad-overlay{position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+.ad-box{width:100%;max-width:560px;margin:auto;background:var(--bg-card,#151515);border:1px solid rgba(var(--gold-rgb),.3);border-radius:14px;padding:22px;color:var(--text,#f5f5f5);font-family:inherit}
+.ad-login{max-width:380px}
+.ad-box h2{font-family:var(--font-display,Georgia,serif);font-weight:500;font-size:28px;margin:0 0 4px}
+.ad-box p{margin:0 0 14px;color:var(--text-muted,#999);font-size:14px}
+.ad-box input,.ad-box select{width:100%;box-sizing:border-box;padding:11px 12px;margin-top:4px;background:#0d0d0d;color:var(--text,#fff);border:1px solid rgba(255,255,255,.14);border-radius:8px;font:inherit;font-size:15px}
+.ad-box input:focus,.ad-box select:focus{outline:0;border-color:var(--gold)}
+.ad-box label{display:block;font-size:12px;color:var(--text-muted,#999);margin-top:10px}
+.ad-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}
+.ad-btn{padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--on-gold,#0a0a0a);font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.ad-btn.ghost{background:none;border:1px solid rgba(var(--gold-rgb),.45);color:var(--text,#fff)}
+.ad-btn:disabled{opacity:.5;cursor:not-allowed}
+.ad-row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.ad-card{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;margin-bottom:12px;background:#101010}
+.ad-card.off{opacity:.55}
+.ad-top{display:flex;justify-content:space-between;align-items:center}
+.ad-box .ad-sw,.ad-box .ad-chk{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--text,#fff)}
+.ad-box .ad-chk{align-self:end;padding-bottom:10px}
+.ad-sw input,.ad-chk input{width:18px;height:18px;margin:0;padding:0;accent-color:var(--gold)}
+.ad-tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(var(--gold-rgb),.18);color:var(--gold-light)}
+.ad-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ad-foot{display:flex;gap:10px;justify-content:space-between;position:sticky;bottom:0;padding:12px 0 2px;background:linear-gradient(0deg,var(--bg-card,#151515) 70%,transparent)}
+.ad-box .ad-err{color:#e58a82;margin:10px 0 0}.ad-box .ad-ok{color:#7ad19a;margin:10px 0 0}
 </style>
 <link rel="icon" href="data:image/png;base64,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" type="image/png" /></head>
 <body>
@@ -2893,7 +2918,7 @@ html[data-theme="verde"] { --gold-rgb: 52, 168, 125; --gold-light-rgb: 120, 216,
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
         <span>@dn_barber_ofc</span>
       </a>
-      <p class="footer-copy">© <span id="year"></span> DN Barber. Todos os direitos reservados.</p>
+      <p class="footer-copy">© 2023 DN Barber. Todos os direitos reservados.</p>
     </div>
   </footer>
 
@@ -3027,12 +3052,14 @@ const CONFIG = {
   // Link /exec do Google Apps Script (Code.gs). Enquanto não for colado, o site roda em modo demonstração.
   apiUrl: "https://script.google.com/macros/s/AKfycbyPaeahFLMLBPz8Gpf9Et5pE2aT92BuzJfb9om-du3to7xdeiZTTpEUh0NqmEBIdRIB/exec",
   // Página de reserva do Google Agenda. Se preenchido, os botões "Agendar" abrem esse link (deixe "" para usar o agendamento interno).
+  catalogUrl: "https://script.google.com/macros/s/AKfycbyNLSOJXHdrmTLpyhYlMr1yGPbfj_8RFoAkbxtSO2g-ZxANQjOLkNtmDEFb3uMGMgGOQg/exec", // link do script do painel (Catalogo.gs). Vazio = painel em modo demonstração (só neste aparelho)
   bookingUrl: "", // (link de reserva do Google guardado: https://calendar.app.google/urfnZGd6Czo1a1rt7)
   maxDaysAhead: 30, // igual a daysAhead no Code.gs
   theme: "vivo", // cores: ouro, vivo, cobre, vermelho, verde
   images: { hero: "", about: "", gallery: [] }, // opcional: troque as fotos (ex.: "img/hero.jpg")
   heroVideo: "", // opcional: link de um vídeo .mp4 de barbearia para o fundo do topo
   address: "Avenida Anderson Ferreira, 1351 — Centro\nPiauí",
+  mapQuery: "", // opcional: texto exato para o mapa (ex.: "Av. Anderson Ferreira, 1351, Cidade, PI"). Vazio = usa o endereço acima
   phoneDisplay: "(86) 99912-2143",
 
   // Horário de funcionamento (0 = domingo ... 6 = sábado)
@@ -3048,6 +3075,9 @@ const CONFIG = {
 
   // Intervalo entre horários (minutos)
   slotInterval: 40,
+
+  // Intervalo de almoço: nenhum horário começa entre esses dois (use null para desativar)
+  lunch: { start: "13:00", end: "14:00" },
 
   // Serviços
   services: [
@@ -3090,6 +3120,14 @@ const SINGLE_PRO = true; // escolha de barbeiro desativada
 const LIVE = !CONFIG.apiUrl.startsWith("COLE");
 // Modo "Google Agenda": cliente escolhe serviço e informa dados, avisa no WhatsApp e escolhe data/horário na página de reserva do Google
 const SIMPLE = !!CONFIG.bookingUrl;
+const DEFAULT_SERVICES = JSON.parse(JSON.stringify(CONFIG.services));
+(function applyCachedCatalog() {
+  try {
+    const c = JSON.parse(localStorage.getItem("dn_catalog") || "null");
+    const ativos = c && Array.isArray(c.services) ? c.services.filter((s) => s.active !== false) : [];
+    if (ativos.length) CONFIG.services = ativos;
+  } catch (e) {}
+})();
 
 /* ============================================
    STATE
@@ -3190,7 +3228,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveal();
   initButtonRipples();
   initStatCounters();
-  $("#year").textContent = new Date().getFullYear();
+  const yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
 });
 
 function initLoader() {
@@ -3205,6 +3243,11 @@ function initLoader() {
 function applyConfig() {
   const addr = $("#config-address");
   if (addr) addr.innerHTML = CONFIG.address.replace(/\n/g, "<br>");
+  const mapFrame = document.querySelector(".contact-map iframe");
+  if (mapFrame) {
+    const q = CONFIG.mapQuery || CONFIG.address.replace(/\n/g, ", ").replace(/—/g, ",");
+    mapFrame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(q + ", Brasil") + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
+  }
   const phone = $("#config-phone-display");
   if (phone) {
     phone.textContent = CONFIG.phoneDisplay;
@@ -3697,6 +3740,7 @@ async function renderTimeSlots() {
   for (let t = openMin; t < closeMin; t += CONFIG.slotInterval) starts.push(t);
   if (!starts.includes(closeMin)) starts.push(closeMin); // último horário = fechamento (19:00)
   for (const total of starts) {
+    if (CONFIG.lunch && total >= toMin(CONFIG.lunch.start) && total < toMin(CONFIG.lunch.end)) continue; // almoço
     const h = Math.floor(total / 60);
     const m = total % 60;
     const timeStr = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
@@ -3717,6 +3761,9 @@ async function renderTimeSlots() {
     </button>
   `)
     .join("");
+  if (CONFIG.lunch) {
+    container.insertAdjacentHTML("beforeend", `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:13px;margin:8px 0 0;">Intervalo de almoço: ${CONFIG.lunch.start} às ${CONFIG.lunch.end}</p>`);
+  }
 
   container.querySelectorAll(".time-slot:not(.disabled)").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -4095,6 +4142,186 @@ document.addEventListener("DOMContentLoaded", () => {
     if (i.complete && i.naturalWidth === 0 && i.currentSrc) i.dispatchEvent(new Event("error"));
   });
 });
+
+/* ============================================
+   PAINEL DO BARBEIRO: 5 toques na logo + senha do dia
+   ============================================ */
+const adEsc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const adSlug = (n) => n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "servico";
+const AD_ICONS = [["scissors", "Tesoura"], ["clipper", "Máquina"], ["beard", "Barba"], ["brow", "Sobrancelha"], ["finish", "Acabamento"], ["pigment", "Química"], ["combo", "Combo"]];
+const AD = { pw: "", list: [] };
+
+async function catalogCall(body) {
+  const r = await fetch(CONFIG.catalogUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+  return r.json();
+}
+function storeCatalog(list) {
+  try { localStorage.setItem("dn_catalog", JSON.stringify({ services: list })); } catch (e) {}
+  const ativos = list.filter((s) => s.active !== false);
+  if (ativos.length) CONFIG.services = ativos;
+  state.picked = state.picked.filter((id) => CONFIG.services.some((s) => s.id === id));
+  renderServicesGrid();
+  renderBookingServices();
+}
+function adOverlay(html) {
+  let o = document.getElementById("ad-overlay");
+  if (!o) { o = document.createElement("div"); o.id = "ad-overlay"; document.body.appendChild(o); }
+  o.innerHTML = html;
+  document.body.style.overflow = "hidden";
+  return o;
+}
+function adClose() {
+  const o = document.getElementById("ad-overlay");
+  if (o) o.remove();
+  document.body.style.overflow = "";
+  AD.pw = "";
+}
+
+function openAdminLogin() {
+  if (!CONFIG.catalogUrl) {
+    const n = adOverlay(`<div class="ad-box ad-login" role="dialog"><h2>Painel não configurado</h2><p>Falta colar o link do script Catalogo.gs em catalogUrl, no começo do JavaScript do site.</p><div class="ad-row"><button class="ad-btn" id="ad-cancel" type="button">Ok</button></div></div>`);
+    n.querySelector("#ad-cancel").onclick = adClose;
+    n.onclick = (e) => { if (e.target === n) adClose(); };
+    return;
+  }
+  const o = adOverlay(`<div class="ad-box ad-login" role="dialog" aria-label="Área do barbeiro"><h2>Área do barbeiro</h2><p>Digite a senha de hoje.</p><input id="ad-pw" type="password" inputmode="numeric" autocomplete="off" aria-label="Senha"><p class="ad-err" id="ad-err" role="alert"></p><div class="ad-row"><button class="ad-btn ghost" id="ad-cancel" type="button">Cancelar</button><button class="ad-btn" id="ad-enter" type="button">Entrar</button></div></div>`);
+  const pw = o.querySelector("#ad-pw");
+  pw.focus();
+  const enter = async () => {
+    const v = pw.value.replace(/\s/g, "");
+    const err = o.querySelector("#ad-err");
+    err.textContent = "";
+    if (!v) return;
+    const b = o.querySelector("#ad-enter");
+    b.disabled = true; b.textContent = "Verificando…";
+    let ok = false, msg = "Senha incorreta.";
+    try { const j = await catalogCall({ action: "login", pw: v }); ok = !!j.ok; if (!ok && j.error) msg = j.error; }
+    catch (e) { msg = "Sem conexão. Tente de novo."; }
+    if (!ok) { err.textContent = msg; b.disabled = false; b.textContent = "Entrar"; pw.select(); return; }
+    AD.pw = v;
+    openAdminPanel();
+  };
+  o.querySelector("#ad-enter").onclick = enter;
+  pw.onkeydown = (e) => { if (e.key === "Enter") enter(); };
+  o.querySelector("#ad-cancel").onclick = adClose;
+  o.onclick = (e) => { if (e.target === o) adClose(); };
+}
+
+async function openAdminPanel() {
+  let list = null;
+  try {
+    const j = await (await fetch(CONFIG.catalogUrl + "?action=catalog")).json();
+    if (j.ok && Array.isArray(j.services) && j.services.length) list = j.services;
+  } catch (e) {}
+  AD.list = (list || DEFAULT_SERVICES).map((s) => Object.assign({}, s, { active: s.active !== false }));
+  adRender();
+}
+
+function adRow(s, i) {
+  return `<div class="ad-card ${s.active ? "" : "off"}" data-i="${i}">
+  <div class="ad-top"><label class="ad-sw"><input type="checkbox" data-f="active" ${s.active ? "checked" : ""}><span>${s.active ? "Ativo" : "Desativado"}</span></label>${s._new ? '<span class="ad-tag">Novo</span>' : ""}</div>
+  <label>Nome<input data-f="name" maxlength="40" value="${adEsc(s.name)}"></label>
+  <label>Descrição<input data-f="description" maxlength="120" value="${adEsc(s.description)}"></label>
+  <div class="ad-grid"><label>Duração (min)<input data-f="duration" type="number" inputmode="numeric" min="5" max="480" step="5" value="${adEsc(s.duration)}"></label>
+  <label>Preço (R$)<input data-f="price" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Sob consulta" value="${s.price == null ? "" : adEsc(s.price)}"></label></div>
+  <div class="ad-grid"><label class="ad-chk"><input type="checkbox" data-f="from" ${s.from ? "checked" : ""}> Mostrar “a partir de”</label>
+  <label>Ícone<select data-f="icon">${AD_ICONS.map(([k, n]) => `<option value="${k}" ${s.icon === k ? "selected" : ""}>${n}</option>`).join("")}</select></label></div></div>`;
+}
+
+function adRender(focusFirst) {
+  const o = adOverlay(`<div class="ad-box" role="dialog" aria-label="Painel DN BARBER">
+  <div class="ad-head"><div><h2>Painel DN BARBER</h2><p>As alterações valem para todos os clientes.</p></div><button class="ad-btn ghost" id="ad-out" type="button">Sair</button></div>
+  <div id="ad-list">${AD.list.map(adRow).join("")}</div>
+  <div class="ad-foot"><button class="ad-btn ghost" id="ad-add" type="button">+ Novo serviço</button><button class="ad-btn" id="ad-save" type="button">Salvar alterações</button></div>
+  <p id="ad-msg" role="alert"></p></div>`);
+  const list = o.querySelector("#ad-list");
+  const read = (el) => {
+    const c = el.closest(".ad-card");
+    const f = el.dataset.f;
+    if (!c || !f) return null;
+    const s = AD.list[+c.dataset.i];
+    if (el.type === "checkbox") s[f] = el.checked;
+    else if (f === "duration") s[f] = el.value === "" ? "" : Number(el.value);
+    else if (f === "price") s[f] = el.value === "" ? null : Number(el.value);
+    else s[f] = el.value;
+    return c;
+  };
+  list.addEventListener("input", (e) => read(e.target));
+  list.addEventListener("change", (e) => {
+    const c = read(e.target);
+    if (c && e.target.dataset.f === "active") {
+      c.classList.toggle("off", !e.target.checked);
+      c.querySelector(".ad-sw span").textContent = e.target.checked ? "Ativo" : "Desativado";
+    }
+  });
+  o.querySelector("#ad-out").onclick = adClose;
+  o.querySelector("#ad-add").onclick = () => {
+    AD.list.unshift({ id: "", name: "", description: "", duration: 30, price: null, from: false, icon: "scissors", active: true, _new: true });
+    adRender(true);
+  };
+  if (focusFirst) { const f = o.querySelector('#ad-list input[data-f="name"]'); if (f) f.focus(); o.scrollTop = 0; }
+
+  o.querySelector("#ad-save").onclick = async () => {
+    const msg = o.querySelector("#ad-msg");
+    msg.className = "ad-err"; msg.textContent = "";
+    const usados = new Set(), out = [];
+    for (const s of AD.list) {
+      const name = String(s.name || "").trim();
+      const dur = Math.round(Number(s.duration));
+      if (!name) { msg.textContent = "Todo serviço precisa de um nome."; return; }
+      if (!(dur >= 5 && dur <= 480)) { msg.textContent = `Confira a duração de “${name}” (entre 5 e 480 minutos).`; return; }
+      if (s.price != null && !(Number(s.price) >= 0)) { msg.textContent = `Confira o preço de “${name}”.`; return; }
+      let id = s.id || adSlug(name);
+      while (usados.has(id)) id += "-" + Math.random().toString(36).slice(2, 4);
+      usados.add(id);
+      out.push({ id, name, description: String(s.description || "").trim(), duration: dur, price: s.price == null ? null : Number(s.price), from: !!s.from, icon: s.icon || "scissors", active: s.active !== false });
+    }
+    if (!out.some((s) => s.active)) { msg.textContent = "Deixe pelo menos um serviço ativo."; return; }
+    const b = o.querySelector("#ad-save");
+    b.disabled = true; b.textContent = "Salvando…";
+    try {
+      const j = await catalogCall({ action: "save", pw: AD.pw, services: out });
+      if (!j.ok) {
+        msg.textContent = j.auth === false ? "A senha mudou ou expirou. Saia e entre de novo." : (j.error || "Não foi possível salvar.");
+        b.disabled = false; b.textContent = "Salvar alterações";
+        return;
+      }
+      storeCatalog(out);
+      AD.list = out.map((s) => Object.assign({}, s));
+      adRender();
+      const m = document.getElementById("ad-msg");
+      m.className = "ad-ok"; m.textContent = "Salvo! O site já está atualizado.";
+    } catch (e) {
+      msg.textContent = "Sem conexão. Tente de novo.";
+      b.disabled = false; b.textContent = "Salvar alterações";
+    }
+  };
+}
+
+(function initAdminTrigger() {
+  let n = 0, timer = null;
+  document.querySelectorAll("a.logo").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      n++;
+      clearTimeout(timer);
+      timer = setTimeout(() => { n = 0; }, 2500);
+      if (n >= 5) { n = 0; e.preventDefault(); openAdminLogin(); }
+    });
+  });
+})();
+
+// Mantém o site em dia com o catálogo salvo no Google
+(function refreshCatalog() {
+  const go = async () => {
+    if (!CONFIG.catalogUrl) return;
+    try {
+      const j = await (await fetch(CONFIG.catalogUrl + "?action=catalog")).json();
+      if (!j.ok || !Array.isArray(j.services) || !j.services.length) return;
+      if (localStorage.getItem("dn_catalog") !== JSON.stringify({ services: j.services })) storeCatalog(j.services);
+    } catch (e) {}
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
 </script>
 </body>
 </html>
